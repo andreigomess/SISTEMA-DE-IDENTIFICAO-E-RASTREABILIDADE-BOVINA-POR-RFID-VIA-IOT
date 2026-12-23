@@ -1,3 +1,6 @@
+# Credenciais de conexão (internet e protocolo de comunicação)
+secrets.h
+
 # Logs
 logs
 *.log
