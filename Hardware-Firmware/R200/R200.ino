@@ -1,18 +1,13 @@
-/**
- * R200 RFID demonstration
- * Copyright (c) 2023 Alastair Aitchison, Playful Technology
- */ 
-
 // INCLUDES
-
 #include "R200.h"
+#include "secrets.h"
 #include <WiFi.h>
 #include <PubSubClient.h>
 
 //Credenciais de rede (wifi)
-const char* ssid = "nome da minha rede wifi";
-const char* password = "senha da minha rede"; 
-const char* mqtt_server = "xxx.xxx.x.x"; //Ip do computador que receberá os dados
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+const char* mqtt_server = IP_MQTT; //Ip do computador que receberá os dados (VAMOS TROCAR E TIRAR ISSO DAQUI PELO AMOR DE DEUS)
 
 WiFiClient espClient;
 PubSubClient client(espClient);
@@ -22,12 +17,12 @@ unsigned long lastResetTime = 0;
 R200 rfid;
 
 //Variáveis para o sistema de tolerância (evitar mesma leitura repetidamente)
-const unsigned long tempo_tolerancia = 8000; //8000 milissegundos (8 segundos)
+const unsigned long tempo_tolerancia = 8000; //em milissegundos
 const int quantia_tags_max = 10; //o máximo de tags que será lida simultaneamente
 
 //struct para apontar para cada tag (ou animal com a tag)
 struct AnimalDetectado{
-  uint8_t uid[12]; //tamanho da tag
+  uint8_t uid[12]; //tamanho da tag (1 tag)
   unsigned long ultimaLeitura;
   bool ativo; //se for falsa, então ocorre a releitura
 };
@@ -102,9 +97,6 @@ void publicarEventoMQTT(uint8_t *uidArray, String evento) {
 
 void setup() {
   Serial.begin(115200);
-  // Intitialise Serial connection (for debugging)
-  //Serial.println(__FILE__ __DATE__);
-
   setup_wifi();
   client.setServer(mqtt_server, 1883);
 
@@ -117,9 +109,6 @@ void setup() {
   }
 
   Serial.println("Sistema de Rastreio (Múltiplas tags) ligado");
-
-  // Get info
-  //rfid.dumpModuleInfo();
 }
 
 void loop() {
@@ -138,6 +127,7 @@ void loop() {
     //Procurar se a tag está na lista de ativas no momento:
     for(int i = 0; i < quantia_tags_max; i++){
       if(lista_animais[i].ativo && memcmp(lista_animais[i].uid, rfid.uid, 12) == 0){
+
         //Se for verdadeiro, então entra aqui (a tag já estava na lista)
         //Atualiza o cronômetro de vida
         lista_animais[i].ultimaLeitura = millis();
@@ -203,15 +193,4 @@ void loop() {
     rfid.poll();
     lastResetTime = millis();
   }
-
-  // Periodically re-send the read command
-  // if(millis() - lastResetTime > 1000){
-  //   //  digitalWrite(LED_BUILTIN, HIGH);
-  //   rfid.poll();
-  //   //rfid.dumpUIDToSerial();
-  //   //rfid.getModuleInfo();
-  //   //  digitalWrite(LED_BUILTIN, LOW);
-  //   lastResetTime = millis();
-  // }
-  // delay(1000);
 }
