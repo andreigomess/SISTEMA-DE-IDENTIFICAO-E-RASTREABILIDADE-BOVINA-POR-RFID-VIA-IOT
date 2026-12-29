@@ -1,0 +1,14 @@
+{
+  "name": "rastreabilidade-bovina-js",
+  "private": true,
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev -w apps/backend",
+    "dev:frontend": "npm run dev -w apps/frontend",
+    "build": "npm run build -w apps/frontend && npm run build -w apps/backend",
+    "start": "npm run start -w apps/backend"
+  }
+}

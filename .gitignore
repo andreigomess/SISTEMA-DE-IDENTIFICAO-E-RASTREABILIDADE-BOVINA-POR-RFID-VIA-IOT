@@ -1,6 +1,14 @@
 # Credenciais de conexão (internet e protocolo de comunicação)
 secrets.h
 
+#backend
+node_modules/
+dist/
+.env
+*.db
+*.db-wal
+*.db-shm
+
 # Logs
 logs
 *.log
