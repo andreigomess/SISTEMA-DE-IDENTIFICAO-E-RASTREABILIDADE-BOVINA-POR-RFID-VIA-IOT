@@ -40,7 +40,7 @@ export async function criarApp(): Promise<AppContext> {
 
   // Serve o build de produção do frontend (apps/frontend/dist) quando existir.
   const currentDir = path.dirname(fileURLToPath(import.meta.url));
-  const frontendDist = path.resolve(currentDir, "../../frontend/dist");
+  const frontendDist = path.resolve(currentDir, "../../Aplicação Frontend/dist");
 
   app.get("/*", async (request, reply) => {
     const rawUrl = request.url.split("?")[0] || "/";

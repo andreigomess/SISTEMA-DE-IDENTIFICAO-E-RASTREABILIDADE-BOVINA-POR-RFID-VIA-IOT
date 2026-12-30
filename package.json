@@ -2,13 +2,13 @@
   "name": "rastreabilidade-bovina-js",
   "private": true,
   "workspaces": [
-    "apps/backend",
-    "apps/frontend"
+    "Aplicação Backend",
+    "Aplicação Frontend"
   ],
   "scripts": {
-    "dev:backend": "npm run dev -w apps/backend",
-    "dev:frontend": "npm run dev -w apps/frontend",
-    "build": "npm run build -w apps/frontend && npm run build -w apps/backend",
-    "start": "npm run start -w apps/backend"
+    "dev:backend": "npm run dev -w \"Aplicação Backend\"",
+    "dev:frontend": "npm run dev -w \"Aplicação Frontend\"",
+    "build": "npm run build -w \"Aplicação Frontend\" && npm run build -w \"Aplicação Backend\"",
+    "start": "npm run start -w \"Aplicação Backend\""
   }
 }
