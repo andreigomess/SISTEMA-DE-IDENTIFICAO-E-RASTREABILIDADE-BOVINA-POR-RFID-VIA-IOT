@@ -1,0 +1,217 @@
+/* Estilização simples seguindo a mesma paleta #eef3f7 e layout funcional do Tkinter. */
+
+:root {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1f2933;
+  background-color: #eef3f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #eef3f7;
+}
+
+.app-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.app-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: #dde6ee;
+  color: #1f2933;
+  padding: 8px 14px;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  font-weight: 600;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0 6px 6px 6px;
+  padding: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.mqtt-bar {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+}
+
+.cadastro-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 12px;
+  background: #f8fafc;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.form-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-inline {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border: 1px solid #b0bec5;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #ffffff;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #90a4ae;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #1f2933;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.table-scroll {
+  max-height: 430px;
+  overflow: auto;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #e9eff5;
+  font-weight: 600;
+}
+
+.info-box {
+  border: 1px solid #b0bec5;
+  background: #ffffff;
+  padding: 12px;
+  min-height: 360px;
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.subtabs-bar {
+  display: flex;
+  gap: 4px;
+  margin: 12px 0 8px;
+}
+
+.status-cor-green { color: #15803d; }
+.status-cor-orange { color: #c2410c; }
+.status-cor-red { color: #b91c1c; }
+.status-cor-blue { color: #1d4ed8; }
+.status-cor-gray { color: #475569; }
+
+@media (max-width: 900px) {
+  .split-layout,
+  .cadastro-layout,
+  .form-grid-wide {
+    grid-template-columns: 1fr;
+  }
+}
