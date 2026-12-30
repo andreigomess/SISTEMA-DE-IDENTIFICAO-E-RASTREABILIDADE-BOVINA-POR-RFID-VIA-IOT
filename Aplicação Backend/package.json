@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "latest",
-    "@types/node": "latest",
+    "@types/node": "^26.6.12",
     "tsx": "latest",
     "typescript": "latest"
   }
