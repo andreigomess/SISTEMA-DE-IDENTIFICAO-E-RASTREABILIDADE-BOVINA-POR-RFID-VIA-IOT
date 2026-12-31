@@ -7,7 +7,7 @@ import path from "node:path";
 function carregarEnvArquivo(): void {
   const candidatos = [
     path.resolve(process.cwd(), ".env"),
-    path.resolve(process.cwd(), "../../.env"),
+    path.resolve(process.cwd(), "../.env"),
   ];
   const envPath = candidatos.find((p) => fs.existsSync(p));
   if (!envPath) return;
